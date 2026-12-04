@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
 [project]
 name = "twilio-voice-ai-agent"
 version = "0.1.0"
@@ -21,6 +25,9 @@ dev = [
     "pytest-asyncio>=1.3.0",
     "ruff>=0.15.0",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_agent"]
 
 [tool.ruff]
 line-length = 100
