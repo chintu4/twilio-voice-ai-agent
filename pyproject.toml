@@ -1,0 +1,31 @@
+[project]
+name = "twilio-voice-ai-agent"
+version = "0.1.0"
+description = "Real-time streaming Voice & SMS AI Agent built with Twilio Agent Connect (TAC), ConversationRelay, and OpenAI Agents SDK for the Twilio Voice AI Hackathon."
+readme = "README.md"
+requires-python = ">=3.10,<4"
+license = { text = "MIT" }
+dependencies = [
+    "twilio-agent-connect[server]>=2.7.0",
+    "openai>=2.0.0",
+    "openai-agents>=0.17.0",
+    "python-dotenv>=1.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.15.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
